@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Conversa arquivada | Acolhe IFPI{% endblock %}
+{% block content %}
+<section class="card">
+  <p class="eyebrow">ACESSO RESTRITO AO REITOR</p>
+  <h1>Sala {{ sala.codigo }}</h1>
+  <p>{{ categoria }} · Status: {{ sala.status }}</p>
+  <p>Aluno: {{ sala.estudante_nome }} · Apoiador: {{ sala.apoiador or 'Não atribuído' }}</p>
+  <div class="mensagens arquivo">
+    {% for m in mensagens %}
+    <article class="mensagem-arquivo">
+      <strong>{{ m.remetente_nome }}</strong><small>{{ m.criada_em }}</small>
+      <p>{{ m.mensagem }}</p>
+      {% if m.urgente %}<span class="tag">Sinalização para atenção</span>{% endif %}
+    </article>
+    {% else %}<p>Esta sala ainda não possui mensagens.</p>{% endfor %}
+  </div>
+  <a href="{{ url_for('historico') }}">Voltar ao arquivo</a>
+</section>
+{% endblock %}

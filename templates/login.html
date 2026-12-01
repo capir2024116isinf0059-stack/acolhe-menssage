@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Login | Acolhe IFPI{% endblock %}
+{% block content %}
+<section class="card estreito">
+  <h1>Área restrita</h1>
+  <p>Entre com o usuário e a senha fornecidos pela administração.</p>
+  <form method="post" class="formulario">
+    <label for="username">Usuário</label>
+    <input id="username" name="username" required autocomplete="username">
+    <label for="password">Senha</label>
+    <input id="password" name="password" type="password" required autocomplete="current-password">
+    <button type="submit">Entrar</button>
+  </form>
+  <a href="{{ url_for('inicio') }}">Voltar ao início</a>
+</section>
+{% endblock %}

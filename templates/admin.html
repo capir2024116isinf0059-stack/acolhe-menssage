@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Administração | Acolhe IFPI{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="linha">
+    <div><p class="eyebrow">ADMINISTRAÇÃO</p><h1>Painel do Reitor</h1></div>
+    <form action="{{ url_for('sair') }}" method="post"><button class="secundario">Sair</button></form>
+  </div>
+  <div class="atalhos"><a class="botao" href="{{ url_for('historico') }}">Arquivo de atendimentos</a></div>
+</section>
+<section class="card">
+  <h2>Criar acesso de apoiador</h2>
+  <form method="post" action="{{ url_for('criar_apoiador') }}" class="formulario">
+    <label>Nome</label><input name="nome" required maxlength="100">
+    <label>Nome de usuário (3–40 caracteres)</label><input name="username" required minlength="3" maxlength="40" pattern="[A-Za-z0-9_.-]+">
+    <label>Senha inicial (mínimo 10 caracteres)</label><input type="password" name="password" required minlength="10">
+    <fieldset><legend>Categorias autorizadas (selecione várias)</legend>
+      {% for chave, nome in categorias.items() %}
+      <label class="check"><input type="checkbox" name="categorias" value="{{ chave }}"> {{ nome }}</label>
+      {% endfor %}
+    </fieldset>
+    <button type="submit">Criar apoiador</button>
+  </form>
+</section>
+<section class="card">
+  <h2>Apoiadores cadastrados</h2>
+  {% for a in apoiadores %}
+  <article class="chamado">
+    <div><strong>{{ a.nome }}</strong><p>@{{ a.username }} · {{ 'Ativo' if a.ativo else 'Desativado' }}</p>
+      <small>Categorias: {% for c in categorias_por_usuario[a.id] %}{{ categorias.get(c,c) }}{% if not loop.last %}, {% endif %}{% else %}Nenhuma{% endfor %}</small>
+    </div>
+    <form method="post" action="{{ url_for('alterar_status_apoiador', user_id=a.id) }}">
+      <input type="hidden" name="ativo" value="{{ 0 if a.ativo else 1 }}">
+      <button class="secundario">{{ 'Desativar' if a.ativo else 'Ativar' }}</button>
+    </form>
+  </article>
+  {% else %}<p>Nenhum apoiador cadastrado.</p>{% endfor %}
+</section>
+{% endblock %}

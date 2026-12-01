@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Conversa | Acolhe IFPI{% endblock %}
+{% block content %}
+<section class="card chat-card">
+  <div class="linha">
+    <div><p class="eyebrow">ATENDIMENTO ANÔNIMO</p><h1>Conversa ativa</h1></div>
+    <span class="tag">{{ categoria }}</span>
+  </div>
+  <p>Seu identificador: <strong>{{ nome }}</strong></p>
+  <p>Código da sala: <strong>{{ codigo }}</strong></p>
+  <div class="aviso-suave">Compartilhe apenas o que se sentir confortável em compartilhar. Não informe senhas, endereço ou outros dados pessoais.</div>
+  <div id="alerta-risco" class="alerta" hidden>
+    <strong>Orientação importante</strong>
+    <p id="texto-alerta"></p>
+  </div>
+  <div id="mensagens" class="mensagens" aria-live="polite">
+    <p class="muted">A conversa aparecerá aqui. Aguarde a outra pessoa entrar ou enviar uma mensagem.</p>
+  </div>
+  <form id="form-mensagem" class="envio">
+    <input id="mensagem" type="text" maxlength="1000" placeholder="Escreva sua mensagem..." required autocomplete="off">
+    <button type="submit">Enviar</button>
+  </form>
+  <form action="{{ url_for('encerrar') }}" method="post" onsubmit="return confirm('Deseja encerrar o atendimento? O histórico será preservado para a finalidade administrativa informada na política de privacidade.')">
+    <button class="perigo" type="submit">Encerrar atendimento</button>
+  </form>
+</section>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

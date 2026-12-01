@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero card">
+  <p class="eyebrow">UM ESPAÇO DE ESCUTA</p>
+  <h1>Você não precisa lidar com tudo sozinho.</h1>
+  <p>Escolha como deseja acessar o Acolhe IFPI.</p>
+  <div class="duas-colunas">
+    <article class="opcao">
+      <div class="icone">🎓</div>
+      <h2>Sou aluno</h2>
+      <p>Abra um chamado anônimo e escolha o tipo de apoio.</p>
+      <form action="{{ url_for('criar_sala') }}" method="post">
+        <label for="categoria">Tipo de apoio</label>
+        <select id="categoria" name="categoria" required>
+          <option value="">Selecione uma categoria</option>
+          {% for chave, nome in categorias.items() %}
+            <option value="{{ chave }}">{{ nome }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">Criar chamado</button>
+      </form>
+    </article>
+    <article class="opcao">
+      <div class="icone">🤝</div>
+      <h2>Sou apoiador</h2>
+      <p>Entre com seu acesso institucional para ver chamados da sua categoria.</p>
+      <a class="botao" href="{{ url_for('login') }}">Acessar área de apoiadores</a>
+    </article>
+  </div>
+</section>
+<section class="aviso">
+  <h2>Nosso compromisso</h2>
+  <p>Respeito, privacidade e acolhimento. Evite compartilhar dados pessoais desnecessários.</p>
+  <p>Este projeto é educacional e não substitui atendimento psicológico, médico ou serviços de emergência. Se você ou outra pessoa estiver em perigo imediato, procure um adulto de confiança e ajuda presencial de emergência.</p>
+  <p>O uso e a guarda de conversas devem seguir uma política institucional clara, com informação aos estudantes e proteção dos dados.</p>
+</section>
+{% endblock %}

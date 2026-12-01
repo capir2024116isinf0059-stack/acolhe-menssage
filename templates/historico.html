@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Histórico | Acolhe IFPI{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="linha"><div><p class="eyebrow">ACESSO RESTRITO AO REITOR</p><h1>Arquivo de atendimentos</h1></div><a href="{{ url_for('admin') }}">Voltar ao painel</a></div>
+  <p>As conversas são confidenciais. Consulte apenas quando houver finalidade institucional autorizada.</p>
+  {% for s in salas %}
+  <article class="chamado">
+    <div><strong>Sala {{ s.codigo }}</strong><p>{{ categorias.get(s.categoria, 'Outro') }} · {{ s.status }}</p><small>{{ s.criada_em }} · Aluno: {{ s.estudante_nome }} · Apoiador: {{ s.apoiador or 'Não atribuído' }}</small></div>
+    <a class="botao pequeno" href="{{ url_for('detalhe_historico', codigo=s.codigo) }}">Ver conversa</a>
+  </article>
+  {% else %}<p>Nenhum atendimento registrado.</p>{% endfor %}
+</section>
+{% endblock %}

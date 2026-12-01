@@ -2,7 +2,7 @@ import re
 import unicodedata
 
 PALAVRAS_PROIBIDAS = [
-    "idiota", "imbecil", "burro", "desgracado", "vai se ferrar"
+    "idiota", "imbecil", "burro", "desgracado", "vai se ferrar","morreu","vitimizando","quero morrer"
 ]
 
 # Expressões gerais de urgência, sem tentar diagnosticar a pessoa.

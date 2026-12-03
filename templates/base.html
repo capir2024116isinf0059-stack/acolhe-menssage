@@ -1,24 +1,43 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Acolhe IFPI{% endblock %}</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Acolhe IFPI{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
+
 <header class="topo">
-  <a class="marca" href="{{ url_for('inicio') }}">💜 Acolhe IFPI</a>
-  <span>Rede de escuta e acolhimento estudantil</span>
+    <a class="marca" href="{{ url_for('inicio') }}">💜 Acolhe IFPI</a>
+    <span>Rede de escuta e acolhimento estudantil</span>
 </header>
+
 <main class="container">
-  {% with mensagens = get_flashed_messages() %}
-    {% if mensagens %}
-      <div class="flash">{% for m in mensagens %}<p>{{ m }}</p>{% endfor %}</div>
-    {% endif %}
-  {% endwith %}
-  {% block content %}{% endblock %}
+
+    {% with mensagens = get_flashed_messages() %}
+        {% if mensagens %}
+            <div class="flash">
+                {% for m in mensagens %}
+                    <p>{{ m }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
 </main>
-<footer>Projeto educacional | IFPI — Campus Piripiri projetado por Enzo e cleiton</footer>
+
+<footer>
+    Projeto educacional | IFPI — Campus Piripiri
+    <br>
+    Projetado por Enzo e Cleiton
+</footer>
+
 </body>
 </html>

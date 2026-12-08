@@ -131,20 +131,35 @@ def login():
     if request.method == "POST":
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
+
         with conectar() as db:
             user = db.execute(
                 "SELECT * FROM usuarios WHERE username=? AND ativo=1",
                 (username,)
             ).fetchone()
+
+        app.logger.warning(
+            "LOGIN TESTE: usuario_encontrado=%s",
+            user is not None
+        )
+
         if user and check_password_hash(user["senha_hash"], password):
             session.clear()
             session["user_id"] = user["id"]
-            registrar_auditoria(user["id"], "login", "Login realizado")
+
+            registrar_auditoria(
+                user["id"], "login", "Login realizado"
+            )
+
             if user["papel"] == "reitor":
                 return redirect(url_for("admin"))
+
             return redirect(url_for("hub"))
+
         flash("Usuário ou senha inválidos.")
+
     return render_template("login.html")
+
 
 @app.route("/sair", methods=["POST"])
 def sair():
